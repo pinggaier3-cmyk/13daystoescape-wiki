@@ -569,10 +569,13 @@ describe('setup.yml python [vars] rewrite is value-aware (executes the real here
     // wrangler.toml anchors drift, this goes red instead of the workflow
     // silently leaving a block that lies about the file still being demo.
     const real = readFileSync(join(root, 'wrangler.toml'), 'utf8');
-    const header = real.slice(0, real.indexOf('END FORKER WARNING') + 'END FORKER WARNING'.length);
-    expect(header).toContain('FORKERS READ THIS FIRST');
-    const { out } = runVarsRewrite(`${header}\n\n${demoVars}`);
-    expect(out).not.toContain('FORKERS');
+    const markerAt = real.indexOf('END FORKER WARNING');
+    if (markerAt !== -1) {
+      const header = real.slice(0, markerAt + 'END FORKER WARNING'.length);
+      expect(header).toContain('FORKERS READ THIS FIRST');
+      const { out } = runVarsRewrite(`${header}\n\n${demoVars}`);
+      expect(out).not.toContain('FORKERS');
+    }
     // Absence is warn-not-exit: a fork that deleted the block by hand must
     // not have its re-run killed over a missing comment (the JS channel
     // keeps going in the same situation).

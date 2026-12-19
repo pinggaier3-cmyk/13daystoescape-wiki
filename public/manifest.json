@@ -1,11 +1,11 @@
 {
-  "name": "Anvil Quest Wiki",
-  "short_name": "AQ Wiki",
-  "description": "Complete Anvil Quest wiki with boss guides, codes, and tier lists.",
+  "name": "13 Days to Escape Wiki",
+  "short_name": "13DTE Wiki",
+  "description": "Unofficial 13 Days to Escape wiki: prison maps, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 19, 2026.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#f36716",
+  "theme_color": "#ce7209",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
