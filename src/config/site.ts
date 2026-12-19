@@ -70,39 +70,34 @@ export interface SiteConfig {
 }
 
 export const site: SiteConfig = {
-  name: 'Anvil Quest Wiki',
-  shortName: 'AQ Wiki',
-  description:
-    'Complete Anvil Quest wiki with boss guides, tier lists, codes, item locations, and beginner tips. Every guide carries a last-verified date.',
-  domain: 'anvil.wiki',
-  tagline: 'Your forge for everything Anvil Quest',
-  legalNotice:
-    'Anvil Quest Wiki is a fan-made community site. Not affiliated with or endorsed by the game developer.',
-  // 👉 APPLY TEMPLATE: set a real address if you run no social channels —
-  // the contact page renders it as a mailto link.
+  name: '13 Days to Escape Wiki',
+  shortName: '13DTE Wiki',
+  description: 'Unofficial 13 Days to Escape wiki: prison maps, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 19, 2026.',
+  domain: '13daystoescape.site',
+  tagline: 'Escape the prison before Day 13',
+  legalNotice: 'Unofficial fan wiki for 13 Days to Escape on Roblox by RoDark Studios. Not affiliated with or endorsed by RoDark Studios.',
+  // Set a real address if you run no social channels — the contact page
+  // renders it as a mailto link.
   contactEmail: '',
   social: {
-    official: 'https://example.com/anvil-quest',
-    discord: 'https://discord.gg/example',
-    youtube: 'https://youtube.com/@example',
-    twitter: 'https://twitter.com/example',
-    reddit: 'https://reddit.com/r/anvilquest',
+    official: 'https://www.roblox.com/games/134117451433332/13-Days-to-Escape',
   },
-  // 👉 APPLY TEMPLATE: point these at the game's real canonical pages.
   sameAs: [
-    'https://example.com/anvil-quest',
-    'https://en.wikipedia.org/wiki/Anvil_Quest',
+    'https://www.roblox.com/games/134117451433332/13-Days-to-Escape',
+    'https://www.roblox.com/groups/5545660',
   ],
   game: {
-    name: 'Anvil Quest',
+    name: '13 Days to Escape',
     platform: 'Roblox',
-    developer: 'Forge Studios',
-    genre: 'Fantasy RPG',
-    releaseDate: '2026-01-15',
+    developer: 'RoDark Studios',
+    genre: 'Survival Escape',
+    releaseDate: '2026-10-09',
   },
-  // hero.webp is 1200×630 (the recommended OG share aspect ratio).
+  // og:image dims of the SHIPPED hero.webp — if you replace public/images/hero.webp,
+  // update these in src/config/site.ts to match (wrong dims mis-crop share cards).
   ogImageWidth: 1200,
   ogImageHeight: 630,
+  defaultAuthor: '13 Days to Escape Wiki',
 };
 
 /** Absolute site URL (no trailing slash). Falls back to the Astro `site` config. */
