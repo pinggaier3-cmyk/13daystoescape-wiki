@@ -72,7 +72,7 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: '13 Days to Escape Wiki',
   shortName: '13DTE Wiki',
-  description: 'Unofficial 13 Days to Escape wiki: prison maps, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 19, 2026.',
+  description: 'Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 20, 2026.',
   domain: '13daystoescape.site',
   tagline: 'Escape the prison before Day 13',
   legalNotice: 'Unofficial fan wiki for 13 Days to Escape on Roblox by RoDark Studios. Not affiliated with or endorsed by RoDark Studios.',
