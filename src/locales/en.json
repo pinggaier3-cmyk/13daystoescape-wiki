@@ -3,7 +3,7 @@
   "site": {
     "name": "13 Days to Escape Wiki",
     "shortName": "13DTE Wiki",
-    "description": "Unofficial 13 Days to Escape wiki: prison maps, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 19, 2026.",
+    "description": "Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 20, 2026.",
     "tagline": "Escape the prison before Day 13",
     "legalNotice": "Unofficial fan wiki for 13 Days to Escape on Roblox by RoDark Studios. Not affiliated with or endorsed by RoDark Studios."
   },
@@ -60,7 +60,7 @@
     "codesFaq": [
       {
         "question": "Are there any 13 Days to Escape codes?",
-        "answer": "As of December 19, 2026 there are no active codes and no expired codes. RoDark Studios has not released a code, and no confirmed codes box has been documented."
+        "answer": "As of December 20, 2026 there are no active codes and no expired codes, including after the Area 51 Prison launch. The Area 51 Alien Code is an in-map keypad, not a redeem code."
       },
       {
         "question": "Where would codes appear if they are added?",
@@ -139,7 +139,7 @@
   "overview": {
     "codes": {
       "overviewTitle": "13 Days to Escape Codes",
-      "overviewDescription": "Honest codes status for 13 Days to Escape as of December 19, 2026, plus the free Christmas Present Hunt rewards."
+      "overviewDescription": "Honest codes status for 13 Days to Escape as of December 20, 2026, plus the Area 51 Alien Code clarification and Present Hunt rewards."
     },
     "guides": {
       "overviewTitle": "Escape Guides",
@@ -147,7 +147,7 @@
     },
     "maps": {
       "overviewTitle": "All Prisons",
-      "overviewDescription": "Every confirmed 13 Days to Escape prison, from Vesper through Pelagic, plus the scheduled Area 51 Prison event."
+      "overviewDescription": "Every confirmed 13 Days to Escape prison, from Vesper through Area 51 Prison, with dealers, starts, and escape finales."
     },
     "items": {
       "overviewTitle": "Tools and Items",
@@ -157,12 +157,12 @@
   "home": {
     "meta": {
       "title": "13 Days to Escape Wiki: Codes, Prisons & Escape Guides",
-      "description": "Unofficial 13 Days to Escape wiki with codes status, all six prisons, Vesper and Ceniza routes, Hammer facts, classes, and secrets. Checked December 19, 2026."
+      "description": "Unofficial 13 Days to Escape wiki: codes status, all seven prisons, Area 51 Prison, Vesper routes, Hammer facts, and secrets. Checked December 20, 2026."
     },
     "hero": {
-      "badge": "Unofficial fan wiki · checked Dec 19, 2026",
+      "badge": "Unofficial fan wiki · checked Dec 20, 2026",
       "title": "13 Days to Escape Wiki",
-      "description": "RoDark Studios' Roblox prison-escape is still labelled ALPHA. Six prisons are confirmed, from Vesper to Pelagic. No codes have been released. An official Area 51 Prison event is scheduled for December 19, 2026, 19:00–23:00 UTC.",
+      "description": "RoDark Studios' Roblox prison-escape is still labelled ALPHA. Seven prisons are confirmed, from Vesper to Area 51. Area 51 Prison is live as of December 20, 2026. No redeem codes have been released. Read the Area 51 escape guide for Echo's shop, the Alien Code, and Runway 27.",
       "ctaPrimary": "Play on Roblox",
       "ctaSecondary": "Browse guides",
       "videoId": ""
@@ -184,16 +184,16 @@
         {
           "number": "2",
           "title": "Codes Status",
-          "description": "Zero active codes and zero expired codes as of December 19, 2026. Free rewards come from the Present Hunt.",
+          "description": "Zero active codes and zero expired codes as of December 20, 2026. The Area 51 Alien Code is not a redeem code.",
           "icon": "lucide:gift",
           "href": "/codes/all-codes/"
         },
         {
           "number": "3",
-          "title": "All Prisons",
-          "description": "Vesper, Ceniza, Marrow, Boreal, Blackstone, and Pelagic — dealers, start points, and escape vehicles.",
+          "title": "Area 51 Prison",
+          "description": "Prison 7 is live. Echo is the dealer, the night start is the cell drain, and the finale is Runway 27.",
           "icon": "lucide:map",
-          "href": "/maps/all-prisons/"
+          "href": "/maps/area-51/"
         },
         {
           "number": "4",
@@ -208,6 +208,10 @@
       "badge": "Popular",
       "title": "Most searched pages",
       "quickLinks": [
+        {
+          "label": "Area 51 Prison",
+          "href": "/maps/area-51/"
+        },
         {
           "label": "Ceniza / Chapter 2",
           "href": "/maps/ceniza/"
@@ -239,36 +243,36 @@
           "highlights": [
             {
               "label": "0 active codes",
-              "detail": "Checked December 19, 2026 against the official description and community pages"
+              "detail": "Checked December 20, 2026 after the Area 51 Prison launch"
             },
             {
               "label": "0 expired codes",
               "detail": "No code has ever been documented, so there is nothing expired to list"
             },
             {
-              "label": "Present Hunt",
-              "detail": "18 presents, 3 per prison; 15 unlocks the free Santa class"
+              "label": "Alien Code",
+              "detail": "Area 51 keypad on the Captain's Card — not a Roblox promo code"
             }
           ]
         },
         {
           "order": 2,
           "name": "13 Days to Escape prisons",
-          "description": "Six confirmed maps as of December 16, 2026. Area 51 Prison is an official event title only.",
+          "description": "Seven confirmed maps as of December 20, 2026. Area 51 Prison is live as prison 7.",
           "href": "/maps/all-prisons/",
           "displayType": "labeled-cards",
           "highlights": [
+            {
+              "label": "Area 51 Prison",
+              "detail": "Prison 7, Echo as dealer, cell drain start, Alien Code, Runway 27 finale"
+            },
             {
               "label": "Vesper",
               "detail": "First prison, Cell 13, OJ in cell 12, speedboat escape"
             },
             {
-              "label": "Ceniza",
-              "detail": "Map 2 / Chapter 2 desert prison, Cobre in cell 09, jeep escape"
-            },
-            {
               "label": "Later prisons",
-              "detail": "Marrow, Boreal, Blackstone, Pelagic — each with its own dealer and vehicle"
+              "detail": "Ceniza, Marrow, Boreal, Blackstone, Pelagic — each with its own dealer and finale"
             }
           ]
         },
@@ -300,14 +304,14 @@
         {
           "order": 4,
           "name": "13 Days to Escape updates",
-          "description": "Official Saturday events have been adding prisons. Area 51 Prison is scheduled, contents unknown.",
-          "href": "/maps/all-prisons/",
+          "description": "Official Saturday events have been adding prisons. Area 51 Prison launched December 19–20, 2026.",
+          "href": "/maps/area-51/",
           "displayType": "timeline",
           "highlights": [
             {
-              "label": "Dec 19",
-              "detail": "Area 51 Prison event, 19:00–23:00 UTC — likely a 7th prison, contents unreleased",
-              "badge": "Upcoming"
+              "label": "Dec 19–20",
+              "detail": "Area 51 Prison live as prison 7 — Echo, cell drain, Alien Code, Runway 27",
+              "badge": "Live"
             },
             {
               "label": "Dec 12",
@@ -331,7 +335,7 @@
       "items": [
         {
           "question": "How many maps are in 13 Days to Escape?",
-          "answer": "Six prisons are confirmed as of December 16, 2026: Vesper, Ceniza, Marrow, Boreal, Blackstone, and Pelagic. An official Roblox event titled Area 51 Prison is scheduled for December 19, 2026, 19:00–23:00 UTC. Its contents are not published yet."
+          "answer": "Seven prisons are confirmed as of December 20, 2026: Vesper, Ceniza, Marrow, Boreal, Blackstone, Pelagic, and Area 51 Prison. Area 51 went live after the official December 19 event."
         },
         {
           "question": "Who made 13 Days to Escape?",
@@ -339,7 +343,7 @@
         },
         {
           "question": "Is 13 Days to Escape still alpha?",
-          "answer": "Yes. The live Roblox title still includes [ALPHA] as of December 19, 2026."
+          "answer": "Yes. The live Roblox title still includes [ALPHA] as of December 20, 2026."
         },
         {
           "question": "Was 13 Days to Escape deleted or taken down?",
@@ -347,13 +351,13 @@
         },
         {
           "question": "Are there 13 Days to Escape codes?",
-          "answer": "No. As of December 19, 2026 there are no active codes and no expired codes. Free rewards currently come from the Christmas Present Hunt, not from a redeem menu."
+          "answer": "No. As of December 20, 2026 there are no active codes and no expired codes. The Area 51 Alien Code is an in-map keypad, not a redeem code. Free rewards currently come from the Christmas Present Hunt."
         }
       ]
     },
     "closingCta": {
       "title": "Escape before Day 13",
-      "description": "Bookmark the codes page and maps hub. Recheck both after the Area 51 Prison event window.",
+      "description": "Bookmark the codes page, the maps hub, and the Area 51 Prison escape guide.",
       "primary": "Play 13 Days to Escape",
       "secondary": "Join the community"
     }
