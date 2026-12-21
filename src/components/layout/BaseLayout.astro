@@ -240,14 +240,23 @@ const privacyLabel = consent?.privacyLabel ?? footerStrings.privacyPolicy ?? 'Pr
     {/* Google Search Console verification (optional) */}
     {gscVerification && <meta name="google-site-verification" content={gscVerification} />}
 
+    {/* Google AdSense Auto ads — one global head tag on every page. */}
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4724448494144505"
+      crossorigin="anonymous"></script>
+
     {/*
-      Analytics / AdSense are injected DYNAMICALLY (consent-gated).
+      Analytics is injected DYNAMICALLY (consent-gated).
       BaseLayout only defines the loader; CookieConsent.astro calls it after
-      the visitor accepts. See GDPR note in AGENTS.md. No tracking env vars
-      → this block renders nothing → zero JS.
+      the visitor accepts. See GDPR note in AGENTS.md. No GA env var
+      → this block renders nothing → zero extra JS.
+      AdSense Auto ads load from the static head tag above, not this loader,
+      so the publisher script is never duplicated.
     */}
-    {(gaId || adsenseClient) && (
-      <script is:inline define:vars={{ gaId, adsenseClient }}>
+    {gaId && (
+      <script is:inline define:vars={{ gaId }}>
         window.__awLoadTrackers = () => {
           if (window.__awTrackersLoaded) return;
           window.__awTrackersLoaded = true;
@@ -262,15 +271,6 @@ const privacyLabel = consent?.privacyLabel ?? footerStrings.privacyPolicy ?? 'Pr
             }
             gtag('js', new Date());
             gtag('config', gaId);
-          }
-          if (adsenseClient) {
-            const s = document.createElement('script');
-            s.async = true;
-            s.crossOrigin = 'anonymous';
-            s.src =
-              'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
-              adsenseClient;
-            document.head.appendChild(s);
           }
         };
       </script>
