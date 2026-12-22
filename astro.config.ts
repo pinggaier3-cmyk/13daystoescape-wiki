@@ -163,6 +163,11 @@ function buildLastmodMap(
     }
   }
 
+  // /about/ is a trust page, not a ranking target. Search Console (Dec 2026)
+  // showed it competing with / for wiki head terms; the page itself renders
+  // noindex, follow, so the sitemap must not keep submitting it.
+  noindexPaths.add('/about');
+
   // Handbook chapters (docs/handbook/<locale>/<slug>.md) → /landing/docs/<slug>
   // (+ /zh/ prefix). Same frontmatter-driven lastmod contract; the `updated`
   // field is optional, so chapters without it simply keep the default.

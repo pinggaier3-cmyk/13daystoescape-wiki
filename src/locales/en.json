@@ -3,7 +3,7 @@
   "site": {
     "name": "13 Days to Escape Wiki",
     "shortName": "13DTE Wiki",
-    "description": "Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Vesper and Ceniza walkthroughs, Hammer, codes status, classes, and secrets. Last checked December 20, 2026.",
+    "description": "Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Vesper and Ceniza walkthroughs, Hammer, classes, and secrets. Last checked December 20, 2026.",
     "tagline": "Escape the prison before Day 13",
     "legalNotice": "Unofficial fan wiki for 13 Days to Escape on Roblox by RoDark Studios. Not affiliated with or endorsed by RoDark Studios."
   },
@@ -138,8 +138,8 @@
   },
   "overview": {
     "codes": {
-      "overviewTitle": "13 Days to Escape Codes",
-      "overviewDescription": "Honest codes status for 13 Days to Escape as of December 20, 2026, plus the Area 51 Alien Code clarification and Present Hunt rewards."
+      "overviewTitle": "13 Days to Escape Codes (December 2026)",
+      "overviewDescription": "13 Days to Escape codes for December 2026: no active or expired redeem codes as of December 20. The Area 51 Alien Code is an in-map keypad."
     },
     "guides": {
       "overviewTitle": "Escape Guides",
@@ -156,8 +156,8 @@
   },
   "home": {
     "meta": {
-      "title": "13 Days to Escape Wiki: Codes, Prisons & Escape Guides",
-      "description": "Unofficial 13 Days to Escape wiki: codes status, all seven prisons, Area 51 Prison, Vesper routes, Hammer facts, and secrets. Checked December 20, 2026."
+      "title": "13 Days to Escape Wiki: Prison Maps and Escape Guides",
+      "description": "Unofficial 13 Days to Escape wiki for Roblox: seven prison maps, Area 51, Vesper walkthroughs, Hammer, and secrets. Last checked December 20, 2026."
     },
     "hero": {
       "badge": "Unofficial fan wiki · checked Dec 20, 2026",
@@ -186,7 +186,7 @@
           "title": "Codes Status",
           "description": "Zero active codes and zero expired codes as of December 20, 2026. The Area 51 Alien Code is not a redeem code.",
           "icon": "lucide:gift",
-          "href": "/codes/all-codes/"
+          "href": "/codes/"
         },
         {
           "number": "3",
@@ -208,6 +208,10 @@
       "badge": "Popular",
       "title": "Most searched pages",
       "quickLinks": [
+        {
+          "label": "13 Days to Escape codes",
+          "href": "/codes/"
+        },
         {
           "label": "Area 51 Prison",
           "href": "/maps/area-51/"
@@ -238,7 +242,7 @@
           "order": 1,
           "name": "13 Days to Escape codes",
           "description": "No codes have been released. Use the dated check log and Present Hunt rewards instead of fake lists.",
-          "href": "/codes/all-codes/",
+          "href": "/codes/",
           "displayType": "labeled-cards",
           "highlights": [
             {
