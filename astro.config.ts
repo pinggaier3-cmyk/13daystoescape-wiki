@@ -56,6 +56,24 @@ function extractFrontmatter(src: string): string {
   return src.replace(/^\uFEFF/, '').match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1] ?? '';
 }
 
+/** ASCII-safe tag slug — same folding as src/lib/url.ts slugifyTag. */
+function slugifyTagLocal(tag: string): string {
+  const folded = tag.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  if (/[^a-z0-9-]/.test(folded)) return tag.trim();
+  return folded;
+}
+
+/** Read `tags:` from frontmatter (inline YAML array used by this wiki). */
+function tagsFromFrontmatter(fm: string): string[] {
+  const inline = fm.match(/^tags:\s*\[(.*)\]\s*$/m);
+  if (inline) {
+    return [...inline[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  }
+  const block = fm.match(/^tags:\s*\n((?:[ \t]+-[ \t]+.+\n?)+)/m);
+  if (!block) return [];
+  return [...block[1].matchAll(/^[ \t]+-[ \t]+['"]?([^'"\n]+?)['"]?\s*$/gm)].map((m) => m[1].trim());
+}
+
 function buildLastmodMap(
   noindexPaths: Set<string>,
   coverage: Map<string, Set<string>>,
@@ -63,6 +81,7 @@ function buildLastmodMap(
   categoryCoverage: Map<string, Set<string>>,
 ): Map<string, string> {
   const map = new Map<string, string>();
+  const tagCounts = new Map<string, number>();
   const base = path.resolve('./src/content/wiki');
   if (!fs.existsSync(base)) return map;
 
@@ -132,6 +151,15 @@ function buildLastmodMap(
       catCov.add(loc);
       categoryCoverage.set(cat, catCov);
 
+      // Tag pages with 0–1 published articles are thin taxonomy. Count here
+      // so the sitemap can drop the same URLs TagListPage marks noindex.
+      for (const tag of tagsFromFrontmatter(fm)) {
+        const slug = slugifyTagLocal(tag);
+        if (!slug) continue;
+        const key = `${loc}::${slug}`;
+        tagCounts.set(key, (tagCounts.get(key) ?? 0) + 1);
+      }
+
       // List pages: newest article in the category wins.
       const listPath = loc === defaultLocale ? `/${cat}` : `/${loc}/${cat}`;
       const existing = map.get(listPath);
@@ -167,6 +195,15 @@ function buildLastmodMap(
   // showed it competing with / for wiki head terms; the page itself renders
   // noindex, follow, so the sitemap must not keep submitting it.
   noindexPaths.add('/about');
+
+  // Thin tag pages (0–1 articles) render noindex,follow — keep them out of
+  // the sitemap so crawl equity stays on the article they list.
+  for (const [key, count] of tagCounts) {
+    if (count > 1) continue;
+    const [loc, slug] = key.split('::');
+    if (!loc || !slug) continue;
+    noindexPaths.add(loc === defaultLocale ? `/tags/${slug}` : `/${loc}/tags/${slug}`);
+  }
 
   // Handbook chapters (docs/handbook/<locale>/<slug>.md) → /landing/docs/<slug>
   // (+ /zh/ prefix). Same frontmatter-driven lastmod contract; the `updated`
