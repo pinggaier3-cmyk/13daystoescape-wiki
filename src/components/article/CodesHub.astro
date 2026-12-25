@@ -1,0 +1,128 @@
+---
+/**
+ * Codes category hub — unique body for /codes/ (and locale twins).
+ *
+ * The default ListPage is a card grid. With a single codes article that
+ * grid is thin content, which Search Console recorded as
+ * "Crawled - currently not indexed" for /codes/. This hub keeps the list
+ * URL useful: Quick Answer, redeem steps, dated update log, and FAQ.
+ * Copy lives in locale JSON so the framework stays game-agnostic.
+ */
+import { Icon } from 'astro-icon/components';
+
+interface UpdateLogItem {
+  date: string;
+  note: string;
+}
+
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  quickAnswerLabel: string;
+  quickAnswer?: string;
+  redeemTitle?: string;
+  redeemBody?: string;
+  redeemSteps?: string[];
+  updateLogTitle?: string;
+  updateLog?: UpdateLogItem[];
+  faqTitle: string;
+  faqItems: FaqItem[];
+  fullGuideHref?: string;
+  fullGuideLabel?: string;
+}
+
+const {
+  quickAnswerLabel,
+  quickAnswer,
+  redeemTitle,
+  redeemBody,
+  redeemSteps = [],
+  updateLogTitle,
+  updateLog = [],
+  faqTitle,
+  faqItems,
+  fullGuideHref,
+  fullGuideLabel,
+} = Astro.props;
+---
+
+{
+  quickAnswer && (
+    <aside class="rounded-lg border-l-4 border-nav bg-nav/5 p-4">
+      <div class="flex items-start gap-2">
+        <Icon name="lucide:lightbulb" class="mt-0.5 h-4 w-4 shrink-0 text-nav" />
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-foreground">{quickAnswerLabel}</p>
+          <p class="mt-1 text-sm text-foreground">{quickAnswer}</p>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+{
+  (redeemTitle || redeemBody || redeemSteps.length > 0) && (
+    <section class="space-y-3">
+      {redeemTitle && <h2 class="text-xl font-bold">{redeemTitle}</h2>}
+      {redeemBody && <p class="text-muted-foreground">{redeemBody}</p>}
+      {redeemSteps.length > 0 && (
+        <ol class="list-decimal space-y-2 pl-5 text-sm text-foreground">
+          {redeemSteps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
+
+{
+  updateLog.length > 0 && (
+    <section class="space-y-3">
+      {updateLogTitle && <h2 class="text-xl font-bold">{updateLogTitle}</h2>}
+      <ol class="space-y-3">
+        {updateLog.map((item) => (
+          <li class="rounded-lg border border-border bg-card p-4">
+            <p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{item.date}</p>
+            <p class="mt-1 text-sm text-foreground">{item.note}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+{
+  faqItems.length > 0 && (
+    <section class="space-y-3" aria-label={faqTitle}>
+      <h2 class="text-xl font-bold">{faqTitle}</h2>
+      <div class="space-y-2">
+        {faqItems.map((item) => (
+          <details class="group rounded-lg border border-border bg-card">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+              {item.question}
+              <Icon
+                name="lucide:chevron-down"
+                class="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <div class="border-t border-border px-4 py-3 text-sm text-foreground">{item.answer}</div>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+{
+  fullGuideHref && fullGuideLabel && (
+    <p>
+      <a href={fullGuideHref} class="font-semibold text-nav hover:underline">
+        {fullGuideLabel}
+      </a>
+    </p>
+  )
+}

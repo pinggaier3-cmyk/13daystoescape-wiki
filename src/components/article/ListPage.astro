@@ -8,6 +8,7 @@
 import { Icon } from 'astro-icon/components';
 import LocaleLayout from '~/components/layout/LocaleLayout.astro';
 import ArticleCover from '~/components/article/ArticleCover.astro';
+import CodesHub from '~/components/article/CodesHub.astro';
 import DealsOverview from '~/components/article/DealsOverview.astro';
 import { NAVIGATION_CONFIG } from '~/config/navigation';
 import { site } from '~/config/site';
@@ -15,7 +16,7 @@ import { type Locale } from '~/i18n/routing';
 import { getUi } from '~/i18n/ui';
 import { getEntriesByCategory, parseEntryId } from '~/lib/content';
 import { toDealMerchants } from '~/lib/content-utils';
-import { itemListJsonLd, pageTitle, simpleBreadcrumbJsonLd } from '~/lib/seo';
+import { faqPageJsonLd, itemListJsonLd, pageTitle, simpleBreadcrumbJsonLd } from '~/lib/seo';
 import { detailPath, homeUrl, listPath } from '~/lib/url';
 
 interface Props {
@@ -29,7 +30,20 @@ const ui = getUi(locale);
 const nav = ui.nav as Record<string, string>;
 const shared = ui.shared;
 const overview = (
-  ui.overview as Record<string, { overviewTitle: string; overviewDescription: string }>
+  ui.overview as Record<
+    string,
+    {
+      overviewTitle: string;
+      overviewDescription: string;
+      quickAnswer?: string;
+      redeemTitle?: string;
+      redeemBody?: string;
+      redeemSteps?: string[];
+      updateLogTitle?: string;
+      updateLog?: Array<{ date: string; note: string }>;
+      fullGuideLabel?: string;
+    }
+  >
 )[category];
 const navItem = NAVIGATION_CONFIG.find((n) => n.key === category);
 
@@ -48,6 +62,12 @@ const entries = await getEntriesByCategory(category, locale);
 // deals board instead of article cards. Build-time signal from site.ts —
 // game-wiki forks never carry the line, so this branch is dead code there.
 const dealView = site.siteType === 'coupon-hub' && category === 'codes' && entries.length > 0;
+// Game-wiki /codes/ is a one-article list today. Render a unique hub so the
+// URL Google already ranks for codes queries is not a thin card grid.
+const codesHub = category === 'codes' && !dealView && entries.length > 0;
+const codesFaqItems = codesHub ? (shared.codesFaq ?? []) : [];
+const primaryCodes = codesHub ? entries[0] : undefined;
+const primaryCodesSlug = primaryCodes ? (parseEntryId(primaryCodes.id)?.slug ?? '') : '';
 const merchants = toDealMerchants(entries).map((m) => ({
   title: m.title,
   href: detailPath(category, m.slug, locale),
@@ -76,6 +96,7 @@ const jsonLd = [
     locale,
     homeLabel: nav.home,
   }),
+  ...(codesFaqItems.length > 0 ? [faqPageJsonLd(codesFaqItems)] : []),
 ];
 ---
 
@@ -103,6 +124,24 @@ const jsonLd = [
       </div>
       <p class="mt-2 max-w-2xl text-muted-foreground">{description}</p>
     </header>
+
+    {
+      codesHub && (
+        <CodesHub
+          quickAnswerLabel={shared.quickAnswer}
+          quickAnswer={overview?.quickAnswer ?? primaryCodes?.data.summary}
+          redeemTitle={overview?.redeemTitle}
+          redeemBody={overview?.redeemBody}
+          redeemSteps={overview?.redeemSteps}
+          updateLogTitle={overview?.updateLogTitle}
+          updateLog={overview?.updateLog}
+          faqTitle={shared.codesFaqTitle ?? shared.faqTitle}
+          faqItems={codesFaqItems}
+          fullGuideHref={primaryCodesSlug ? detailPath(category, primaryCodesSlug, locale) : undefined}
+          fullGuideLabel={overview?.fullGuideLabel}
+        />
+      )
+    }
 
     {
       entries.length === 0 ? (

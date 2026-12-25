@@ -3,7 +3,7 @@
   "site": {
     "name": "13 Days to Escape Wiki",
     "shortName": "13DTE Wiki",
-    "description": "Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Vesper and Ceniza walkthroughs, Hammer, classes, and secrets. Last checked December 20, 2026.",
+    "description": "Unofficial 13 Days to Escape wiki: prison maps, Area 51 Prison, Hammer uses, Vesper walkthroughs, and checked codes status. Last checked December 20, 2026.",
     "tagline": "Escape the prison before Day 13",
     "legalNotice": "Unofficial fan wiki for 13 Days to Escape on Roblox by RoDark Studios. Not affiliated with or endorsed by RoDark Studios."
   },
@@ -138,8 +138,41 @@
   },
   "overview": {
     "codes": {
-      "overviewTitle": "13 Days to Escape Codes (December 2026)",
-      "overviewDescription": "13 Days to Escape codes for December 2026: no active or expired redeem codes as of December 20. The Area 51 Alien Code is an in-map keypad."
+      "overviewTitle": "13 Days to Escape Codes: Status and Redeem Steps",
+      "overviewDescription": "Checked December 20, 2026: current 13 Days to Escape codes status, how redemption works, the Alien Code mix-up, and the dated update log.",
+      "quickAnswer": "As of December 20, 2026, 13 Days to Escape has no published redeem codes. There is no confirmed redeem menu. The Area 51 Alien Code is a per-run keypad on the Captain's Card, not a promo code. Free rewards currently come from the Christmas Present Hunt.",
+      "redeemTitle": "How do you redeem a code?",
+      "redeemBody": "There is currently no confirmed place to enter codes. Do not follow a made-up Settings → Redeem path. If RoDark Studios adds a code, this hub will list the verified entry method only after it appears in official notes or recorded gameplay.",
+      "redeemSteps": [
+        "Check this page and the full codes check log for a dated status, not a copied list from another escape game.",
+        "Watch the official Roblox game description, in-game update notes, and the RoDark Studios group.",
+        "If a real code appears, enter it only through the menu shown in official notes or recorded gameplay.",
+        "Until then, use the Christmas Present Hunt and daytime jobs for free rewards and Hammer cash."
+      ],
+      "updateLogTitle": "Codes update log",
+      "updateLog": [
+        {
+          "date": "December 20, 2026",
+          "note": "Recheck after the Area 51 Prison launch: official description has no codes section; community trackers still report zero published codes."
+        },
+        {
+          "date": "December 19, 2026",
+          "note": "Area 51 Prison event ran 19:00–23:00 UTC. It added an in-map Alien Code keypad, not a Roblox redeem code."
+        },
+        {
+          "date": "December 13, 2026",
+          "note": "Community codes pages still reported zero working codes and noted that the game had no codes box yet."
+        },
+        {
+          "date": "December 12, 2026",
+          "note": "Christmas update added the Present Hunt and Santa class instead of a code drop."
+        },
+        {
+          "date": "November 15–19, 2026",
+          "note": "Earlier community codes pages reported zero working codes, none expired, and an unconfirmed entry location."
+        }
+      ],
+      "fullGuideLabel": "Read the full codes check log"
     },
     "guides": {
       "overviewTitle": "Escape Guides",
@@ -156,8 +189,8 @@
   },
   "home": {
     "meta": {
-      "title": "13 Days to Escape Wiki: Prison Maps and Escape Guides",
-      "description": "Unofficial 13 Days to Escape wiki for Roblox: seven prison maps, Area 51, Vesper walkthroughs, Hammer, and secrets. Last checked December 20, 2026."
+      "title": "13 Days to Escape Wiki: Maps, Hammer, and Codes",
+      "description": "Unofficial 13 Days to Escape wiki: seven prison maps, Area 51, Hammer uses, Vesper walkthrough, and checked codes status. Updated December 2026."
     },
     "hero": {
       "badge": "Unofficial fan wiki · checked Dec 20, 2026",
@@ -184,7 +217,7 @@
         {
           "number": "2",
           "title": "Codes Status",
-          "description": "Zero active codes and zero expired codes as of December 20, 2026. The Area 51 Alien Code is not a redeem code.",
+          "description": "Checked December 20, 2026. See redeem steps, the Alien Code mix-up, and the dated codes update log.",
           "icon": "lucide:gift",
           "href": "/codes/"
         },
@@ -241,7 +274,7 @@
         {
           "order": 1,
           "name": "13 Days to Escape codes",
-          "description": "No codes have been released. Use the dated check log and Present Hunt rewards instead of fake lists.",
+          "description": "Checked status, redeem steps, and the dated update log. Use Present Hunt rewards instead of fake lists.",
           "href": "/codes/",
           "displayType": "labeled-cards",
           "highlights": [

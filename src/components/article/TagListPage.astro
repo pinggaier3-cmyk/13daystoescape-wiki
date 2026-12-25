@@ -32,6 +32,9 @@ const description = `${title} — ${shared.allTags} · ${ui.site.tagline}`;
 const entries = await getEntriesByTag(tagSlug, locale);
 // Tag pages don't fall back — only offer languages where the tag exists.
 const availableLocales = await localesForTag(tagSlug);
+// A 0- or 1-article tag page is thin taxonomy, not a ranking target.
+// noindex,follow keeps crawl equity on the article it points at.
+const thinTag = entries.length <= 1;
 
 const jsonLd = [
   urlListJsonLd({
@@ -55,6 +58,8 @@ const jsonLd = [
   alternates={alternates}
   jsonLd={jsonLd}
   availableLocales={availableLocales}
+  noindex={thinTag}
+  noindexFollow={thinTag}
 >
   <div class="space-y-6">
     <header>

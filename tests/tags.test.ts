@@ -1,6 +1,10 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { videoObjectJsonLd, urlListJsonLd, imageObjectJsonLd } from '~/lib/seo';
 import { slugifyTag, tagPath, tagsPath, recentPath } from '~/lib/url';
+
+const src = (rel: string) => readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), 'utf8');
 
 describe('slugifyTag', () => {
   it('lowercases and hyphenates whitespace', () => {
@@ -85,5 +89,20 @@ describe('urlListJsonLd', () => {
       url: 'https://example.com/bosses/a',
     });
     expect(json.itemListElement[1].position).toBe(2);
+  });
+});
+
+describe('thin tag noindex wiring (contract)', () => {
+  it('TagListPage marks 0- or 1-article tag pages noindex, follow', () => {
+    const page = src('src/components/article/TagListPage.astro');
+    expect(page).toContain('const thinTag = entries.length <= 1;');
+    expect(page).toContain('noindex={thinTag}');
+    expect(page).toContain('noindexFollow={thinTag}');
+  });
+
+  it('sitemap excludes the same thin tag paths', () => {
+    const config = src('astro.config.ts');
+    expect(config).toContain('if (count > 1) continue;');
+    expect(config).toContain("`/tags/${slug}`");
   });
 });
